@@ -11,7 +11,7 @@ async function go(){
   var s=document.getElementById('s'); var bufs=[]; var total=0;
   try{
     for(var i=1;i<=3;i++){
-      var r=await fetch('v0.9.68/part'+i); if(!r.ok) throw new Error('part'+i+' '+r.status);
+      var r=await fetch('https://fastly.jsdelivr.net/gh/041126050216/xiangyu-dist@2f680e5a9abfeedc50acdc04cfb0e17558d0af9b/v0.9.68/part'+i); if(!r.ok) throw new Error('part'+i+' '+r.status);
       var b=await r.arrayBuffer(); bufs.push(b); total+=b.byteLength;
       s.textContent='已下载 '+Math.round(total/49934844*100)+'% ('+(total/1048576).toFixed(1)+' MB)';
     }
