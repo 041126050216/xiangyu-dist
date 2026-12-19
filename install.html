@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>箱鱼 0.9.68 安装包</title>
+<style>body{font-family:sans-serif;padding:24px;background:#f5f5f3;color:#111}h2{margin:0 0 8px}button{padding:14px 20px;font-size:16px;border-radius:10px;background:#111;color:#fff;border:0}#s{font-size:14px;color:#666}</style>
+</head><body>
+<h2>箱鱼 0.9.68 安装包</h2>
+<p>三段分卷由 jsDelivr 快线下载，拼接后自动保存 APK。<br><span id=s>准备中…</span></p>
+<button id=b onclick="go()">开始下载</button>
+<script>
+async function go(){
+  var s=document.getElementById('s'); var bufs=[]; var total=0;
+  try{
+    for(var i=1;i<=3;i++){
+      var r=await fetch('v0.9.68/part'+i); if(!r.ok) throw new Error('part'+i+' '+r.status);
+      var b=await r.arrayBuffer(); bufs.push(b); total+=b.byteLength;
+      s.textContent='已下载 '+Math.round(total/49934844*100)+'% ('+(total/1048576).toFixed(1)+' MB)';
+    }
+    var blob=new Blob(bufs,{type:'application/vnd.android.package-archive'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='xiangyu-0.9.68.apk'; document.body.appendChild(a); a.click();
+    s.textContent='已下载 '+ (total/1048576).toFixed(1)+' MB → 看浏览器下载，点开安装';
+  }catch(e){ s.textContent='下载失败：'+e.message+'（刷新重试）'; }
+}
+</script>
+</body></html>
